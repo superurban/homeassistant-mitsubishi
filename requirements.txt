@@ -1,5 +1,5 @@
 # Main dependency
-pymitsubishi @ https://github.com/superurban/pymitsubishi/archive/7beb2194467293d4d8974bffe469b8e7a4e00666.zip
+https://github.com/superurban/pymitsubishi/archive/2165a2deae3cfa8798099b49834cfa7c9f82e109.zip#pymitsubishi==0.6.1.post1
 
 # Development dependencies
 ruff
