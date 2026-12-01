@@ -1,10 +1,20 @@
 # Home Assistant Mitsubishi Air Conditioner Integration
 
-[![CI](https://github.com/pymitsubishi/homeassistant-mitsubishi/workflows/CI/badge.svg?branch=main)](https://github.com/pymitsubishi/homeassistant-mitsubishi/actions)
+[![CI](https://github.com/superurban/homeassistant-mitsubishi/workflows/CI/badge.svg?branch=main)](https://github.com/superurban/homeassistant-mitsubishi/actions)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![GitHub Release](https://img.shields.io/github/release/pymitsubishi/homeassistant-mitsubishi.svg)](https://github.com/pymitsubishi/homeassistant-mitsubishi/releases)
-[![Test Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/pymitsubishi/homeassistant-mitsubishi)
+[![GitHub Release](https://img.shields.io/github/release/superurban/homeassistant-mitsubishi.svg)](https://github.com/superurban/homeassistant-mitsubishi/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+> **This is a fork** of [pymitsubishi/homeassistant-mitsubishi](https://github.com/pymitsubishi/homeassistant-mitsubishi)
+> with features that are proposed upstream but not merged yet:
+>
+> - [Ecodan air-to-water heat pump support](https://github.com/pymitsubishi/homeassistant-mitsubishi/pull/77)
+> - [Fault code sensor](https://github.com/pymitsubishi/homeassistant-mitsubishi/pull/75) with translated descriptions,
+>   using [fault code decoding](https://github.com/pymitsubishi/pymitsubishi/pull/34) from a pymitsubishi fork
+> - [Documentation updates](https://github.com/pymitsubishi/homeassistant-mitsubishi/pull/76)
+>
+> It replaces the upstream integration (same domain), so install one or the other. Once these changes are released
+> upstream, you can switch back to the upstream repository in HACS.
 
 Control and monitor Mitsubishi Electric air conditioners (air-to-air heat pumps) directly over your local network.
 The integration talks to the unit's Wi-Fi adapter on your LAN, so there is no MELCloud account, no cloud round trip
@@ -31,7 +41,7 @@ Check the .github/workflows/ci.yml file for more details.
 To run tests locally:
 
 ```bash
-git clone https://github.com/pymitsubishi/homeassistant-mitsubishi
+git clone https://github.com/superurban/homeassistant-mitsubishi
 cd homeassistant-mitsubishi
 python -m venv venv
 source venv/bin/activate
@@ -82,9 +92,8 @@ adapter model is printed on its label (MAC-xxxIF-E).
 Some indoor units do not report every sensor: floor units such as the MFZ-KA report room temperature in whole
 degrees only, and units without an outdoor sensor report no outdoor temperature.
 
-Mitsubishi Ecodan air-to-water heat pumps use the same adapter protocol. The underlying
-[pymitsubishi](https://github.com/pymitsubishi/pymitsubishi) library supports them; this integration does not expose
-them yet.
+Mitsubishi Ecodan air-to-water heat pumps use the same adapter protocol and are supported, see
+[Ecodan heat pumps](#ecodan-heat-pumps).
 
 Your unit is not listed? Please open an issue with the indoor unit, outdoor unit and adapter model, whether it works,
 and the integration version.
@@ -115,7 +124,7 @@ If you do not have HACS installed yet visit https://hacs.xyz for installation in
 
 To add this repository to HACS in your Home Assistant instance, use this My button:
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?repository=homeassistant-mitsubishi&owner=pymitsubishi&category=Integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?repository=homeassistant-mitsubishi&owner=superurban&category=Integration)
 
 After installation, please restart Home Assistant. To add Mitsubishi Air Conditioner to your Home Assistant instance, use this My button:
 
@@ -128,14 +137,14 @@ After installation, please restart Home Assistant. To add Mitsubishi Air Conditi
 
 1. In Home Assistant, open HACS.
 2. Click the three dots in the top right corner and select **Custom repositories**.
-3. Enter `https://github.com/pymitsubishi/homeassistant-mitsubishi` as the repository and select **Integration** as the type.
+3. Enter `https://github.com/superurban/homeassistant-mitsubishi` as the repository and select **Integration** as the type.
 4. Click **Add** and close the dialog.
-5. Search HACS for **Mitsubishi Air Conditioner**, open it and click **Download**.
+5. Search HACS for **Mitsubishi Air Conditioner and Ecodan**, open it and click **Download**.
 6. Restart Home Assistant.
 
 ### Manual Installation
 
-1. On the [latest release](https://github.com/pymitsubishi/homeassistant-mitsubishi/releases/latest), download **Source code (zip)** and extract it.
+1. On the [latest release](https://github.com/superurban/homeassistant-mitsubishi/releases/latest), download **Source code (zip)** and extract it.
 2. Copy the folder `custom_components/mitsubishi` from the extracted archive into the `custom_components` directory of your
    Home Assistant configuration, so that you end up with `/config/custom_components/mitsubishi/manifest.json`.
    Create the `custom_components` directory if it does not exist.
@@ -252,6 +261,6 @@ MIT License - see LICENSE file for details.
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/pymitsubishi/homeassistant-mitsubishi/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/pymitsubishi/homeassistant-mitsubishi/discussions)
+- **Issues**: [GitHub Issues](https://github.com/superurban/homeassistant-mitsubishi/issues)
+- **Discussions**: [upstream GitHub Discussions](https://github.com/pymitsubishi/homeassistant-mitsubishi/discussions)
 - **Home Assistant Community**: [Community Forum](https://community.home-assistant.io/)

@@ -2,18 +2,18 @@
   "domain": "mitsubishi",
   "name": "Mitsubishi Air Conditioner",
   "codeowners": [
-    "@ashleigh-hopkins"
+    "@superurban"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/pymitsubishi/homeassistant-mitsubishi",
+  "documentation": "https://github.com/superurban/homeassistant-mitsubishi",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/pymitsubishi/homeassistant-mitsubishi/issues",
+  "issue_tracker": "https://github.com/superurban/homeassistant-mitsubishi/issues",
   "loggers": [
     "pymitsubishi"
   ],
   "requirements": [
-    "pymitsubishi==0.6.0"
+    "pymitsubishi @ https://github.com/superurban/pymitsubishi/archive/7beb2194467293d4d8974bffe469b8e7a4e00666.zip"
   ],
-  "version": "0.6.0"
+  "version": "0.7.0"
 }
