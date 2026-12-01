@@ -132,8 +132,9 @@ custom_components/mitsubishi/
 ├── const.py            # Constants
 ├── utils.py            # Utility functions
 ├── strings.json        # User-facing strings
-├── icon.png           # Integration icon (256x256)
-└── icon@2x.png        # High-res icon (512x512)
+└── brand/
+    ├── icon.png         # Integration icon (256x256)
+    └── icon@2x.png      # High-res icon (512x512)
 ```
 
 ### Writing Tests
@@ -189,7 +190,7 @@ Ensure HACS compatibility:
 
 1. **hacs.json**: Must be valid and include correct configuration
 2. **manifest.json**: Must include all required fields
-3. **Icons**: PNG format, 256x256 and 512x512 (icon.png, icon@2x.png)
+3. **Icons**: PNG format, 256x256 and 512x512 (`brand/icon.png`, `brand/icon@2x.png`), where HACS looks for brand assets
 4. **GitHub Topics**: Repository should have appropriate topics (hacs, home-assistant, integration)
 5. **Documentation**: README.md must be comprehensive
 
