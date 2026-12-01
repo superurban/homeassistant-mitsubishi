@@ -15,5 +15,5 @@
   "requirements": [
     "pymitsubishi @ https://github.com/superurban/pymitsubishi/archive/7beb2194467293d4d8974bffe469b8e7a4e00666.zip"
   ],
-  "version": "0.7.0"
+  "version": "0.7.1"
 }
