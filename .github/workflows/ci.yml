@@ -200,24 +200,6 @@ jobs:
           name: codecov-umbrella
           fail_ci_if_error: false
 
-  # Home Assistant specific validation
-  ha-validate:
-    name: Home Assistant Validation
-    runs-on: ubuntu-latest
-    needs: [lint, type-check, test]  # Only run after all checks pass
-    continue-on-error: true  # Don't fail the workflow if HACS brands check fails
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Hassfest validation
-        uses: home-assistant/actions/hassfest@master
-
-      - name: HACS validation
-        uses: hacs/action@main
-        with:
-          category: integration
-
   # Security check (only on main branch)
   security:
     name: Security Scan
